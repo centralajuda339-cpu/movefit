@@ -1,6 +1,6 @@
 .squat-stage {
   width: 100%;
-  min-height: 380px;
+  min-height: 400px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -8,7 +8,7 @@
   gap: 16px;
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
   border-radius: 20px;
-  padding: 20px;
+  padding: 24px;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
@@ -32,10 +32,35 @@
   stroke-width: 2;
 }
 
-/* Articulações (joelhos, quadris) */
+/* Articulações */
 .squat-joint {
   fill: #fbbf24;
   stroke: #f59e0b;
+  stroke-width: 2;
+}
+
+.squat-knee {
+  fill: #f97316;
+  stroke: #ea580c;
+  stroke-width: 2.5;
+}
+
+.squat-shoulder {
+  fill: #fbbf24;
+  stroke: #f59e0b;
+  stroke-width: 2;
+}
+
+.squat-ankle {
+  fill: #fbbf24;
+  stroke: #f59e0b;
+  stroke-width: 2;
+}
+
+/* Mão */
+.squat-hand {
+  fill: #4ade80;
+  stroke: #22c55e;
   stroke-width: 2;
 }
 
@@ -46,19 +71,26 @@
   stroke-width: 8;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: stroke 0.3s ease;
 }
 
 .squat-torso {
   stroke-width: 10;
-}
-
-.squat-thigh {
   stroke: #cbd5e1;
 }
 
-.squat-shin {
+.squat-thigh {
   stroke: #94a3b8;
+  stroke-width: 9;
+}
+
+.squat-shin {
+  stroke: #64748b;
+  stroke-width: 8;
+}
+
+.squat-arm {
+  stroke: #e2e8f0;
+  stroke-width: 7;
 }
 
 /* Pé */
@@ -77,9 +109,16 @@
   stroke-linecap: round;
 }
 
-/* Linha de profundidade */
+/* Linha de profundidade (paralelo) */
 .squat-depth-line {
   stroke: #ef4444;
+  stroke-width: 2;
+  opacity: 0;
+}
+
+/* Indicador de ângulo do joelho */
+.squat-angle-indicator {
+  stroke: #fbbf24;
   stroke-width: 2;
   opacity: 0;
 }
@@ -91,6 +130,7 @@
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.5px;
+  margin-top: 8px;
 }
 
 .instruction-phase {
@@ -99,6 +139,7 @@
   background: rgba(255, 255, 255, 0.1);
   color: #94a3b8;
   animation: phase-highlight 3s ease-in-out infinite;
+  transition: all 0.3s ease;
 }
 
 .instruction-phase.standing {
@@ -122,6 +163,7 @@
     background: rgba(255, 255, 255, 0.1);
     color: #94a3b8;
     transform: scale(1);
+    box-shadow: none;
   }
   50% {
     background: rgba(74, 222, 128, 0.3);
@@ -151,6 +193,7 @@
   .squat-instructions {
     flex-wrap: wrap;
     justify-content: center;
+    gap: 8px;
   }
   
   .instruction-phase {
@@ -165,7 +208,9 @@
   .squat-joint,
   .squat-limb,
   .squat-foot,
+  .squat-hand,
   .squat-depth-line,
+  .squat-angle-indicator,
   .instruction-phase {
     animation: none;
   }
