@@ -1,19 +1,22 @@
 .squat-stage {
   width: 100%;
-  min-height: 320px;
+  min-height: 380px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  background: #102b43;
+  gap: 16px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
   border-radius: 20px;
+  padding: 20px;
   overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 .squat-figure {
   width: 300px;
   height: 280px;
+  position: relative;
 }
 
 .squat-figure svg {
@@ -22,18 +25,43 @@
   overflow: visible;
 }
 
+/* Cabeça */
 .squat-head {
-  fill: #a3f36b;
+  fill: #4ade80;
+  stroke: #22c55e;
+  stroke-width: 2;
 }
 
+/* Articulações (joelhos, quadris) */
+.squat-joint {
+  fill: #fbbf24;
+  stroke: #f59e0b;
+  stroke-width: 2;
+}
+
+/* Membros */
 .squat-limb {
   fill: none;
-  stroke: #ffffff;
-  stroke-width: 9;
+  stroke: #e2e8f0;
+  stroke-width: 8;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: stroke 0.3s ease;
 }
 
+.squat-torso {
+  stroke-width: 10;
+}
+
+.squat-thigh {
+  stroke: #cbd5e1;
+}
+
+.squat-shin {
+  stroke: #94a3b8;
+}
+
+/* Pé */
 .squat-foot {
   fill: none;
   stroke: #ffffff;
@@ -41,104 +69,104 @@
   stroke-linecap: round;
 }
 
+/* Chão */
 .squat-floor {
   fill: none;
-  stroke: #64748b;
-  stroke-width: 3;
+  stroke: #475569;
+  stroke-width: 4;
   stroke-linecap: round;
 }
 
-/* Container da pessoa para aplicar a animação principal */
-.squat-person {
-  transform-box: view-box;
-  transform-origin: 150px 238px;
-  animation: squat-cycle 3s ease-in-out infinite;
+/* Linha de profundidade */
+.squat-depth-line {
+  stroke: #ef4444;
+  stroke-width: 2;
+  opacity: 0;
 }
 
-/* Animação das pernas traseiras */
-.squat-leg-back {
-  animation: leg-back-squat 3s ease-in-out infinite;
+/* Instruções de fase */
+.squat-instructions {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
 
-/* Animação das pernas frontais */
-.squat-leg-front {
-  animation: leg-front-squat 3s ease-in-out infinite;
+.instruction-phase {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+  animation: phase-highlight 3s ease-in-out infinite;
 }
 
-/* Animação do torso */
-.squat-torso {
-  animation: torso-squat 3s ease-in-out infinite;
+.instruction-phase.standing {
+  animation-delay: 0s;
 }
 
-/* Animação dos braços */
-.squat-arm-left,
-.squat-arm-right {
-  animation: arms-squat 3s ease-in-out infinite;
+.instruction-phase.descending {
+  animation-delay: 0.45s;
 }
 
-/* Animação principal do corpo - movimento vertical */
-@keyframes squat-cycle {
+.instruction-phase.bottom {
+  animation-delay: 1.5s;
+}
+
+.instruction-phase.ascending {
+  animation-delay: 1.95s;
+}
+
+@keyframes phase-highlight {
   0%, 15%, 85%, 100% {
-    transform: translateY(0);
+    background: rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+    transform: scale(1);
   }
   50% {
-    transform: translateY(20px);
+    background: rgba(74, 222, 128, 0.3);
+    color: #4ade80;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
   }
 }
 
-/* Pernas traseiras - dobram mais no agachamento */
-@keyframes leg-back-squat {
-  0%, 15%, 85%, 100% {
-    /* Posição em pé */
-    d: path("M145 145 L125 190 L118 230");
+/* Legenda */
+.squat-caption {
+  font-size: 13px;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+  .squat-figure {
+    width: 260px;
+    height: 240px;
   }
-  50% {
-    /* Posição agachada - joelho mais flexionado */
-    d: path("M145 165 L115 195 L118 230");
+  
+  .squat-instructions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .instruction-phase {
+    font-size: 10px;
+    padding: 4px 8px;
   }
 }
 
-/* Pernas frontais - também dobram */
-@keyframes leg-front-squat {
-  0%, 15%, 85%, 100% {
-    /* Posição em pé */
-    d: path("M145 145 L165 190 L174 230");
-  }
-  50% {
-    /* Posição agachada - joelho mais flexionado */
-    d: path("M145 165 L175 195 L174 230");
-  }
-}
-
-/* Torso inclina ligeiramente para frente no agachamento */
-@keyframes torso-squat {
-  0%, 15%, 85%, 100% {
-    /* Posição em pé - vertical */
-    d: path("M145 145 L137 91");
-  }
-  50% {
-    /* Posição agachada - ligeira inclinação */
-    d: path("M145 165 L132 95");
-  }
-}
-
-/* Braços movem-se para manter equilíbrio */
-@keyframes arms-squat {
-  0%, 15%, 85%, 100% {
-    /* Braços relaxados ao lado */
-  }
-  50% {
-    /* Braços estendem-se ligeiramente para frente */
-  }
-}
-
+/* Reduzir movimento */
 @media (prefers-reduced-motion: reduce) {
-  .squat-person,
-  .squat-leg-back,
-  .squat-leg-front,
-  .squat-torso,
-  .squat-arm-left,
-  .squat-arm-right {
+  .squat-head,
+  .squat-joint,
+  .squat-limb,
+  .squat-foot,
+  .squat-depth-line,
+  .instruction-phase {
     animation: none;
   }
 }
