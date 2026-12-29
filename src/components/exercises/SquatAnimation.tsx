@@ -1,267 +1,95 @@
+import { useEffect, useState } from 'react';
 import './SquatAnimation.css';
 
+type Point = { x: number; y: number };
+
+const ANKLE: Point = { x: 150, y: 240 };
+const SHIN = 52;
+const THIGH = 52;
+const TORSO = 65;
+const ARM = 55;
+const DURATION = 3200;
+const PHASES = ['STANDING', 'DESCENDING', 'BOTTOM POSITION', 'ASCENDING'];
+
+const ease = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
+
+function getFrame(t: number) {
+  if (t < 0.15) return { depth: 0, phase: 0 };
+  if (t < 0.45) return { depth: ease((t - 0.15) / 0.3), phase: 1 };
+  if (t < 0.55) return { depth: 1, phase: 2 };
+  if (t < 0.85) return { depth: 1 - ease((t - 0.55) / 0.3), phase: 3 };
+  return { depth: 0, phase: 0 };
+}
+
+// New point from a start point, a length and an angle (0 = straight up)
+const move = (from: Point, length: number, degrees: number): Point => {
+  const r = (degrees * Math.PI) / 180;
+  return { x: from.x + Math.sin(r) * length, y: from.y - Math.cos(r) * length };
+};
+
+const line = (...points: Point[]) =>
+  points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x} ${p.y}`).join(' ');
+
 export default function SquatAnimation() {
+  const [time, setTime] = useState(0);
+
+  useEffect(() => {
+    let id = 0;
+    const tick = (now: number) => {
+      setTime((now % DURATION) / DURATION);
+      id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  const { depth, phase } = getFrame(time);
+
+  const knee = move(ANKLE, SHIN, 30 * depth);        // knee goes forward
+  const hip = move(knee, THIGH, -85 * depth);        // hips go back and down
+  const shoulder = move(hip, TORSO, 40 * depth);     // torso leans forward
+  const head = move(shoulder, 25, 40 * depth);
+  const hand = move(shoulder, ARM, 165 - 75 * depth); // arms rise forward
+
   return (
     <div className="squat-stage">
       <div className="squat-figure">
-        <svg
-          viewBox="0 0 300 280"
-          role="img"
-          aria-label="Side view squat demonstration - correct form with knee articulation"
-        >
-          {/* Floor */}
-          <path d="M20 240 H280" className="squat-floor" />
+        <svg viewBox="0 0 300 280" role="img" aria-label="Side view squat demonstration">
+          <path d="M20 244 H280" className="squat-floor" />
+          <path d="M20 193 H280" className="squat-depth-line" strokeDasharray="6,4"
+            style={{ opacity: depth * 0.8 }} />
 
-          <g className="squat-person">
-            {/* Head */}
-            <circle cx="155" cy="50" r="15" className="squat-head">
-              <animate
-                attributeName="cy"
-                dur="3s"
-                repeatCount="indefinite"
-                values="50; 50; 95; 50; 50"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-              <animate
-                attributeName="cx"
-                dur="3s"
-                repeatCount="indefinite"
-                values="155; 155; 148; 155; 155"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </circle>
+          <path d={line(ANKLE, { x: 175, y: 240 })} className="squat-foot" />
+          <path d={line(ANKLE, knee)} className="squat-limb squat-shin" />
+          <path d={line(knee, hip)} className="squat-limb squat-thigh" />
+          <path d={line(hip, shoulder)} className="squat-limb squat-torso" />
+          <path d={line(shoulder, head)} className="squat-limb" />
+          <circle cx={head.x} cy={head.y} r="14" className="squat-head" />
+          <path d={line(shoulder, hand)} className="squat-limb squat-arm" />
+          <circle cx={hand.x} cy={hand.y} r="4" className="squat-hand" />
 
-            {/* Neck */}
-            <path d="M155 65 L155 78" className="squat-limb">
-              <animate
-                attributeName="d"
-                dur="3s"
-                repeatCount="indefinite"
-                values="
-                  M155 65 L155 78;
-                  M155 65 L155 78;
-                  M148 110 L148 123;
-                  M155 65 L155 78;
-                  M155 65 L155 78
-                "
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </path>
-
-            {/* Torso/Back */}
-            <path d="M155 78 L150 140" className="squat-limb squat-torso">
-              <animate
-                attributeName="d"
-                dur="3s"
-                repeatCount="indefinite"
-                values="
-                  M155 78 L150 140;
-                  M155 78 L150 140;
-                  M148 123 L140 168;
-                  M155 78 L150 140;
-                  M155 78 L150 140
-                "
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </path>
-
-            {/* Hip joint */}
-            <circle cx="150" cy="140" r="6" className="squat-joint">
-              <animate
-                attributeName="cy"
-                dur="3s"
-                repeatCount="indefinite"
-                values="140; 140; 168; 140; 140"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-              <animate
-                attributeName="cx"
-                dur="3s"
-                repeatCount="indefinite"
-                values="150; 150; 140; 150; 150"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </circle>
-
-            {/* Thigh (upper leg) - from hip to knee */}
-            <path d="M150 140 L158 185" className="squat-limb squat-thigh">
-              <animate
-                attributeName="d"
-                dur="3s"
-                repeatCount="indefinite"
-                values="
-                  M150 140 L158 185;
-                  M150 140 L158 185;
-                  M140 168 L162 192;
-                  M150 140 L158 185;
-                  M150 140 L158 185
-                "
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </path>
-
-            {/* Knee joint */}
-            <circle cx="158" cy="185" r="5" className="squat-joint squat-knee">
-              <animate
-                attributeName="cy"
-                dur="3s"
-                repeatCount="indefinite"
-                values="185; 185; 192; 185; 185"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-              <animate
-                attributeName="cx"
-                dur="3s"
-                repeatCount="indefinite"
-                values="158; 158; 162; 158; 158"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </circle>
-
-            {/* Shin (lower leg) - from knee to ankle */}
-            <path d="M158 185 L162 240" className="squat-limb squat-shin">
-              <animate
-                attributeName="d"
-                dur="3s"
-                repeatCount="indefinite"
-                values="
-                  M158 185 L162 240;
-                  M158 185 L162 240;
-                  M162 192 L170 240;
-                  M158 185 L162 240;
-                  M158 185 L162 240
-                "
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </path>
-
-            {/* Ankle joint */}
-            <circle cx="162" cy="240" r="4" className="squat-joint squat-ankle">
-              <animate
-                attributeName="cx"
-                dur="3s"
-                repeatCount="indefinite"
-                values="162; 162; 170; 162; 162"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </circle>
-
-            {/* Foot */}
-            <path d="M162 240 L182 240" className="squat-foot">
-              <animate
-                attributeName="d"
-                dur="3s"
-                repeatCount="indefinite"
-                values="
-                  M162 240 L182 240;
-                  M162 240 L182 240;
-                  M170 240 L190 240;
-                  M162 240 L182 240;
-                  M162 240 L182 240
-                "
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </path>
-
-            {/* Shoulder */}
-            <circle cx="155" cy="82" r="5" className="squat-joint squat-shoulder">
-              <animate
-                attributeName="cy"
-                dur="3s"
-                repeatCount="indefinite"
-                values="82; 82; 127; 82; 82"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-              <animate
-                attributeName="cx"
-                dur="3s"
-                repeatCount="indefinite"
-                values="155; 155; 148; 155; 155"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </circle>
-
-            {/* Arm - STRETCHED FORWARD for balance */}
-            <path d="M155 82 L185 95 L200 100" className="squat-limb squat-arm">
-              <animate
-                attributeName="d"
-                dur="3s"
-                repeatCount="indefinite"
-                values="
-                  M155 82 L185 95 L200 100;
-                  M155 82 L185 95 L200 100;
-                  M148 127 L178 135 L195 138;
-                  M155 82 L185 95 L200 100;
-                  M155 82 L185 95 L200 100
-                "
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </path>
-
-            {/* Hand */}
-            <circle cx="200" cy="100" r="4" className="squat-hand">
-              <animate
-                attributeName="cy"
-                dur="3s"
-                repeatCount="indefinite"
-                values="100; 100; 138; 100; 100"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-              <animate
-                attributeName="cx"
-                dur="3s"
-                repeatCount="indefinite"
-                values="200; 200; 195; 200; 200"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </circle>
-          </g>
-
-          {/* Depth indicator line - parallel position */}
-          <line 
-            x1="20" 
-            y1="168" 
-            x2="280" 
-            y2="168" 
-            className="squat-depth-line"
-            strokeDasharray="6,4"
-          >
-            <animate
-              attributeName="opacity"
-              dur="3s"
-              repeatCount="indefinite"
-              values="0; 0; 1; 0; 0"
-              keyTimes="0; 0.15; 0.5; 0.85; 1"
-            />
-          </line>
-
-          {/* Angle indicator at knee */}
-          <path 
-            d="M158 185 L158 175 A10 10 0 0 1 168 185" 
-            className="squat-angle-indicator"
-            fill="none"
-          >
-            <animate
-              attributeName="opacity"
-              dur="3s"
-              repeatCount="indefinite"
-              values="0; 0; 0.7; 0; 0"
-              keyTimes="0; 0.15; 0.5; 0.85; 1"
-            />
-          </path>
+          {[ANKLE, knee, hip, shoulder].map((p, i) => (
+            <circle key={i} cx={p.x} cy={p.y} r="5" className="squat-joint" />
+          ))}
         </svg>
       </div>
 
-            <div className="squat-instructions">
-        <div className="instruction-phase standing">STANDING</div>
-        <div className="instruction-phase descending">DESCENDING</div>
-        <div className="instruction-phase bottom">BOTTOM POSITION</div>
-        <div className="instruction-phase ascending">ASCENDING</div>
+      <div className="squat-instructions">
+        {PHASES.map((label, i) => (
+          <div
+            key={label}
+            className="instruction-phase"
+            style={{
+              animation: 'none',
+              ...(i === phase && { background: 'rgba(74,222,128,0.3)', color: '#4ade80' }),
+            }}
+          >
+            {label}
+          </div>
+        ))}
       </div>
 
-      <div className="squat-caption">
-        CORRECT SQUAT · SIDE VIEW
-      </div>
+      <div className="squat-caption">CORRECT SQUAT · SIDE VIEW</div>
     </div>
   );
 }
