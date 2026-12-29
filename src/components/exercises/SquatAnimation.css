@@ -1,3 +1,4 @@
+```css
 .squat-stage {
   width: 100%;
   min-height: 320px;
@@ -41,62 +42,72 @@
   stroke-linecap: round;
 }
 
-.squat-body {
-  transform-origin: 120px 124px;
-  animation: squat-body-move 2.4s ease-in-out infinite;
+.squat-upper-body {
+  transform-box: view-box;
+  transform-origin: 120px 125px;
+  animation: upper-squat 2.4s ease-in-out infinite;
 }
 
-.squat-left-leg {
-  transform-origin: 120px 124px;
-  animation: squat-left-move 2.4s ease-in-out infinite;
+.squat-left-thigh {
+  transform-box: view-box;
+  transform-origin: 120px 125px;
+  animation: left-thigh-squat 2.4s ease-in-out infinite;
 }
 
-.squat-right-leg {
-  transform-origin: 120px 124px;
-  animation: squat-right-move 2.4s ease-in-out infinite;
+.squat-right-thigh {
+  transform-box: view-box;
+  transform-origin: 120px 125px;
+  animation: right-thigh-squat 2.4s ease-in-out infinite;
 }
 
-.squat-caption {
-  color: #a3f36b;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
+.squat-left-calf {
+  transform-box: view-box;
+  transform-origin: 92px 166px;
+  animation: left-calf-squat 2.4s ease-in-out infinite;
 }
 
-@keyframes squat-body-move {
+.squat-right-calf {
+  transform-box: view-box;
+  transform-origin: 148px 166px;
+  animation: right-calf-squat 2.4s ease-in-out infinite;
+}
+
+@keyframes upper-squat {
   0%, 100% {
     transform: translateY(0);
   }
-
   50% {
-    transform: translateY(35px);
+    transform: translateY(18px);
   }
 }
 
-@keyframes squat-left-move {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
-
-  50% {
-    transform: rotate(-12deg);
-  }
+@keyframes left-thigh-squat {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-20deg); }
 }
 
-@keyframes squat-right-move {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
+@keyframes right-thigh-squat {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(20deg); }
+}
 
-  50% {
-    transform: rotate(12deg);
-  }
+@keyframes left-calf-squat {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(20deg); }
+}
+
+@keyframes right-calf-squat {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-20deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .squat-body,
-  .squat-left-leg,
-  .squat-right-leg {
+  .squat-upper-body,
+  .squat-left-thigh,
+  .squat-right-thigh,
+  .squat-left-calf,
+  .squat-right-calf {
     animation: none;
   }
 }
+```
