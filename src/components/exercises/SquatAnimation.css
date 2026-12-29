@@ -1,0 +1,102 @@
+.squat-stage {
+  width: 100%;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #102b43;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.squat-figure {
+  width: 240px;
+  height: 260px;
+}
+
+.squat-figure svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.squat-head {
+  fill: #a3f36b;
+}
+
+.squat-limb {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.squat-floor {
+  fill: none;
+  stroke: #64748b;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.squat-body {
+  transform-origin: 120px 124px;
+  animation: squat-body-move 2.4s ease-in-out infinite;
+}
+
+.squat-left-leg {
+  transform-origin: 120px 124px;
+  animation: squat-left-move 2.4s ease-in-out infinite;
+}
+
+.squat-right-leg {
+  transform-origin: 120px 124px;
+  animation: squat-right-move 2.4s ease-in-out infinite;
+}
+
+.squat-caption {
+  color: #a3f36b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+@keyframes squat-body-move {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(35px);
+  }
+}
+
+@keyframes squat-left-move {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes squat-right-move {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .squat-body,
+  .squat-left-leg,
+  .squat-right-leg {
+    animation: none;
+  }
+}
