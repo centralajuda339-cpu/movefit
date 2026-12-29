@@ -1,4 +1,4 @@
-
+```tsx
 import { useState } from 'react';
 import {
   Home,
@@ -13,6 +13,8 @@ import {
   Menu,
   X
 } from 'lucide-react';
+
+import SquatAnimation from './components/exercises/SquatAnimation';
 
 const navigation = [
   { name: 'Home', icon: Home },
@@ -149,6 +151,18 @@ export default function App() {
                 Progress is built one day at a time.
               </section>
             </>
+          ) : activePage === 'Train' ? (
+            <section className="placeholder-page">
+              <span className="eyebrow">YOUR WORKOUT SPACE</span>
+              <h1>Let's <span className="lime">train.</span></h1>
+              <p>Learn each movement and train at your own pace.</p>
+
+              <div style={{ marginTop: '28px', maxWidth: '500px' }}>
+                <h2>Squats</h2>
+                <p>Lower your hips and bend your knees, then return to standing.</p>
+                <SquatAnimation />
+              </div>
+            </section>
           ) : (
             <section className="placeholder-page">
               <span className="eyebrow">MOVEFIT</span>
@@ -180,3 +194,4 @@ export default function App() {
     </div>
   );
 }
+```
