@@ -116,8 +116,8 @@ export default function TrainPage() {
 
       <Player key={exercise.id} exercise={exercise} />
 
-      {exercise.id === 'squats' && (<><h2>Squats</h2><SquatAnimation /></>)}
-      {exercise.id === 'push-ups' && (<><h2>Push-ups</h2><PushUpAnimation /></>)}
+      {exercise.id === 'squats' && (<><h2>Squats</h2><SquatAnimation /><p><strong>3 × 12 reps · 40 sec per set · 45 sec rest</strong></p></>)}
+{exercise.id === 'push-ups' && (<><h2>Push-ups</h2><PushUpAnimation /><p><strong>3 × 10 reps · 35 sec per set · 60 sec rest</strong></p></>)}
       <MoreExercises only={exercise.name} />
 
       <h3>How to do it</h3>
