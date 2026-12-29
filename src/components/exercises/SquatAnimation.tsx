@@ -5,39 +5,39 @@ export default function SquatAnimation() {
     <div className="squat-stage">
       <div className="squat-figure">
         <svg
-          viewBox="0 0 240 260"
+          viewBox="0 0 260 260"
           role="img"
-          aria-label="Animated squat exercise demonstration"
+          aria-label="Side view squat exercise demonstration"
         >
-          {/* Head, torso and arms */}
-          <g className="squat-upper-body">
-            <circle cx="120" cy="38" r="16" className="squat-head" />
-            <path d="M120 58 L120 130" className="squat-limb" />
-            <path d="M120 76 L92 110 L82 132" className="squat-limb" />
-            <path d="M120 76 L148 110 L158 132" className="squat-limb" />
+          {/* Ground */}
+          <path d="M35 225 H225" className="squat-floor" />
+
+          {/* Back leg */}
+          <g className="squat-back-leg">
+            <path d="M112 137 L105 183 L105 218 L87 218"
+              className="squat-limb" />
           </g>
 
-          {/* Left leg */}
-          <g className="squat-left-leg">
-            <path d="M120 130 L92 174" className="squat-limb" />
-            <g className="squat-left-calf">
-              <path d="M92 174 L92 215 L76 215" className="squat-limb" />
-            </g>
+          {/* Front leg */}
+          <g className="squat-front-leg">
+            <path d="M112 137 L145 183 L145 218 L164 218"
+              className="squat-limb" />
           </g>
 
-          {/* Right leg */}
-          <g className="squat-right-leg">
-            <path d="M120 130 L148 174" className="squat-limb" />
-            <g className="squat-right-calf">
-              <path d="M148 174 L148 215 L164 215" className="squat-limb" />
-            </g>
+          {/* Body */}
+          <g className="squat-body">
+            <path d="M112 137 L119 82"
+              className="squat-limb" />
+            <circle cx="124" cy="62" r="16" className="squat-head" />
+            <path d="M119 91 L145 119 L151 135"
+              className="squat-limb" />
+            <path d="M119 91 L91 119 L88 135"
+              className="squat-limb" />
           </g>
-
-          <path d="M65 220 H175" className="squat-floor" />
         </svg>
       </div>
 
-      <div className="squat-caption">SQUAT DEMONSTRATION</div>
+      <div className="squat-caption">SQUAT DEMONSTRATION · SIDE VIEW</div>
     </div>
   );
 }
