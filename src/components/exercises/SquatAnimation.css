@@ -85,11 +85,3 @@
     transform: rotate(25deg);
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .squat-body,
-  .squat-front-leg,
-  .squat-back-leg {
-    animation: none;
-  }
-}
