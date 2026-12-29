@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 
 import TrainPage from './components/TrainPage';
+import FoodPage from './components/FoodPage';
 
 const navigation = [
   { name: 'Home', icon: Home },
@@ -150,6 +151,13 @@ export default function App() {
                 Progress is built one day at a time.
               </section>
             </>
+      ) : activePage === 'Food' ? (
+  <section className="placeholder-page">
+    <span className="eyebrow">EAT WELL</span>
+    <h1>Healthy <span className="lime">food.</span></h1>
+    <p>Two free recipes to get you started.</p>
+    <FoodPage />
+  </section>
           ) : activePage === 'Train' ? (
             <section className="placeholder-page">
               <span className="eyebrow">YOUR WORKOUT SPACE</span>
