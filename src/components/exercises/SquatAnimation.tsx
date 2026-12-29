@@ -1,4 +1,3 @@
-```tsx
 import './SquatAnimation.css';
 
 export default function SquatAnimation() {
@@ -74,4 +73,3 @@ export default function SquatAnimation() {
     </div>
   );
 }
-```
