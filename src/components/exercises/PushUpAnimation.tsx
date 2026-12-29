@@ -1,230 +1,104 @@
-import './PushUpAnimation.css';
+import { useEffect, useState } from 'react';
+import './SquatAnimation.css';
+
+type Point = { x: number; y: number };
+
+const ANKLE: Point = { x: 55, y: 158 };
+const HAND: Point = { x: 215, y: 167 };
+const BODY = 165;
+const ARM = 34;
+const DURATION = 3200;
+const PHASES = ['TOP POSITION', 'LOWERING', 'BOTTOM', 'PUSHING UP'];
+
+const ease = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
+
+function getFrame(t: number) {
+  if (t < 0.15) return { depth: 0, phase: 0 };
+  if (t < 0.45) return { depth: ease((t - 0.15) / 0.3), phase: 1 };
+  if (t < 0.55) return { depth: 1, phase: 2 };
+  if (t < 0.85) return { depth: 1 - ease((t - 0.55) / 0.3), phase: 3 };
+  return { depth: 0, phase: 0 };
+}
+
+const line = (...points: Point[]) =>
+  points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x} ${p.y}`).join(' ');
 
 export default function PushUpAnimation() {
+  const [time, setTime] = useState(0);
+
+  useEffect(() => {
+    let id = 0;
+    const tick = (now: number) => {
+      setTime((now % DURATION) / DURATION);
+      id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  const { depth, phase } = getFrame(time);
+
+  // Shoulder moves down, body stays straight
+  const shoulderY = 101 + 44 * depth;
+  const dy = shoulderY - ANKLE.y;
+  const shoulder = { x: ANKLE.x + Math.sqrt(BODY * BODY - dy * dy), y: shoulderY };
+  const along = (distance: number): Point => ({
+    x: ANKLE.x + ((shoulder.x - ANKLE.x) * distance) / BODY,
+    y: ANKLE.y + ((shoulder.y - ANKLE.y) * distance) / BODY,
+  });
+  const knee = along(45);
+  const hip = along(92);
+  const neck = along(BODY + 10);
+  const head = along(BODY + 23);
+
+  // Elbow: both arm segments keep the same length
+  const ax = HAND.x - shoulder.x;
+  const ay = HAND.y - shoulder.y;
+  const d = Math.hypot(ax, ay);
+  const h = Math.sqrt(Math.max(0, ARM * ARM - (d / 2) ** 2));
+  const elbow = {
+    x: shoulder.x + ax / 2 - (ay / d) * h,
+    y: shoulder.y + ay / 2 + (ax / d) * h,
+  };
+
   return (
-    <div className="pushup-stage">
-      <div className="pushup-figure">
-        <svg
-          viewBox="0 0 300 280"
-          role="img"
-          aria-label="Side view push-up demonstration - correct form facing right"
-        >
-          {/* Floor */}
-          <path d="M20 240 H280" className="pushup-floor" />
+    <div className="squat-stage">
+      <div className="squat-figure">
+        <svg viewBox="0 0 300 200" role="img" aria-label="Side view push-up demonstration">
+          <path d="M20 171 H280" className="squat-floor" />
 
-          <g className="pushup-person">
-            {/* Head - Facing Right */}
-            <circle cx="165" cy="135" r="15" className="pushup-head">
-              <animate
-                attributeName="cy"
-                dur="3s"
-                repeatCount="indefinite"
-                values="135; 135; 175; 135; 135"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-              <animate
-                attributeName="cx"
-                dur="3s"
-                repeatCount="indefinite"
-                values="165; 165; 165; 165; 165"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </circle>
+          <path d={line(ANKLE, { x: 60, y: 167 })} className="squat-foot" />
+          <path d={line(ANKLE, knee)} className="squat-limb squat-shin" />
+          <path d={line(knee, hip)} className="squat-limb squat-thigh" />
+          <path d={line(hip, shoulder)} className="squat-limb squat-torso" />
+          <path d={line(shoulder, neck)} className="squat-limb" />
+          <circle cx={head.x} cy={head.y} r="12" className="squat-head" />
 
-            {/* Neck */}
-            <path d="M165 150 L165 160" className="pushup-limb">
-              <animate
-                attributeName="d"
-                dur="3s"
-                repeatCount="indefinite"
-                values="
-                  M165 150 L165 160;
-                  M165 150 L165 160;
-                  M165 190 L165 200;
-                  M165 150 L165 160;
-                  M165 150 L165 160
-                "
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </path>
+          <path d={line(shoulder, elbow, HAND)} className="squat-limb squat-arm" />
+          <path d={line(HAND, { x: 227, y: 167 })} className="squat-foot" />
 
-            {/* Torso (Rigid Body) - Shoulder to Hip */}
-            <path d="M165 160 L225 185" className="pushup-limb pushup-torso">
-              <animate
-                attributeName="d"
-                dur="3s"
-                repeatCount="indefinite"
-                values="
-                  M165 160 L225 185;
-                  M165 160 L225 185;
-                  M165 200 L225 225;
-                  M165 160 L225 185;
-                  M165 160 L225 185
-                "
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </path>
-
-            {/* Hip Joint */}
-            <circle cx="225" cy="185" r="5" className="pushup-joint pushup-hip">
-              <animate
-                attributeName="cy"
-                dur="3s"
-                repeatCount="indefinite"
-                values="185; 185; 225; 185; 185"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-              <animate
-                attributeName="cx"
-                dur="3s"
-                repeatCount="indefinite"
-                values="225; 225; 225; 225; 225"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </circle>
-
-            {/* Legs (Rigid extension from hip to ankle) */}
-            <path d="M225 185 L265 205" className="pushup-limb pushup-legs">
-              <animate
-                attributeName="d"
-                dur="3s"
-                repeatCount="indefinite"
-                values="
-                  M225 185 L265 205;
-                  M225 185 L265 205;
-                  M225 225 L265 245;
-                  M225 185 L265 205;
-                  M225 185 L265 205
-                "
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </path>
-
-            {/* Ankle Joint (Pivot point on toes) */}
-            <circle cx="265" cy="205" r="4" className="pushup-joint pushup-ankle">
-              <animate
-                attributeName="cy"
-                dur="3s"
-                repeatCount="indefinite"
-                values="205; 205; 245; 205; 205"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-              <animate
-                attributeName="cx"
-                dur="3s"
-                repeatCount="indefinite"
-                values="265; 265; 265; 265; 265"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </circle>
-
-            {/* Feet (Toes on floor) - Fixed position */}
-            <path d="M265 205 L280 205" className="pushup-foot" />
-
-            {/* Shoulder Joint */}
-            <circle cx="165" cy="160" r="5" className="pushup-joint pushup-shoulder">
-              <animate
-                attributeName="cy"
-                dur="3s"
-                repeatCount="indefinite"
-                values="160; 160; 200; 160; 160"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-              <animate
-                attributeName="cx"
-                dur="3s"
-                repeatCount="indefinite"
-                values="165; 165; 165; 165; 165"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </circle>
-
-            {/* Upper Arm (Shoulder to Elbow) - 45 degree angle backwards */}
-            <path d="M165 160 L135 195" className="pushup-limb pushup-upper-arm">
-              <animate
-                attributeName="d"
-                dur="3s"
-                repeatCount="indefinite"
-                values="
-                  M165 160 L135 195;
-                  M165 160 L135 195;
-                  M165 200 L135 235;
-                  M165 160 L135 195;
-                  M165 160 L135 195
-                "
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </path>
-
-            {/* Elbow Joint */}
-            <circle cx="135" cy="195" r="5" className="pushup-joint pushup-elbow">
-              <animate
-                attributeName="cy"
-                dur="3s"
-                repeatCount="indefinite"
-                values="195; 195; 235; 195; 195"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-              <animate
-                attributeName="cx"
-                dur="3s"
-                repeatCount="indefinite"
-                values="135; 135; 135; 135; 135"
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </circle>
-
-            {/* Forearm (Elbow to Hand) - Hand fixed on floor */}
-            <path d="M135 195 L120 240" className="pushup-limb pushup-forearm">
-              <animate
-                attributeName="d"
-                dur="3s"
-                repeatCount="indefinite"
-                values="
-                  M135 195 L120 240;
-                  M135 195 L120 240;
-                  M135 235 L120 240;
-                  M135 195 L120 240;
-                  M135 195 L120 240
-                "
-                keyTimes="0; 0.15; 0.5; 0.85; 1"
-              />
-            </path>
-
-            {/* Hand (Fixed on floor) */}
-            <circle cx="120" cy="240" r="4" className="pushup-hand" />
-          </g>
-
-          {/* Depth indicator line (chest height at bottom) */}
-          <line 
-            x1="20" 
-            y1="235" 
-            x2="280" 
-            y2="235" 
-            className="pushup-depth-line"
-            strokeDasharray="6,4"
-          >
-            <animate
-              attributeName="opacity"
-              dur="3s"
-              repeatCount="indefinite"
-              values="0; 0; 1; 0; 0"
-              keyTimes="0; 0.15; 0.5; 0.85; 1"
-            />
-          </line>
+          {[knee, hip, shoulder, elbow].map((p, i) => (
+            <circle key={i} cx={p.x} cy={p.y} r="5" className="squat-joint" />
+          ))}
         </svg>
       </div>
 
-      <div className="pushup-instructions">
-        <div className="instruction-phase top">TOP POSITION</div>
-        <div className="instruction-phase lowering">LOWERING</div>
-        <div className="instruction-phase bottom">BOTTOM</div>
-        <div className="instruction-phase pushing">PUSHING UP</div>
+      <div className="squat-instructions">
+        {PHASES.map((label, i) => (
+          <div
+            key={label}
+            className="instruction-phase"
+            style={{
+              animation: 'none',
+              ...(i === phase && { background: 'rgba(74,222,128,0.3)', color: '#4ade80' }),
+            }}
+          >
+            {label}
+          </div>
+        ))}
       </div>
 
-      <div className="pushup-caption">
-        PUSH-UP DEMONSTRATION · SIDE VIEW
-      </div>
+      <div className="squat-caption">PUSH-UP · SIDE VIEW</div>
     </div>
   );
 }
