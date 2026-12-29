@@ -13,7 +13,9 @@ import {
   X
 } from 'lucide-react';
 
+// Importações das animações
 import SquatAnimation from './components/exercises/SquatAnimation';
+import PushUpAnimation from './components/exercises/PushUpAnimation';
 
 const navigation = [
   { name: 'Home', icon: Home },
@@ -156,10 +158,18 @@ export default function App() {
               <h1>Let's <span className="lime">train.</span></h1>
               <p>Learn each movement and train at your own pace.</p>
 
+              {/* EXERCISE 1: SQUATS */}
               <div style={{ marginTop: '28px', maxWidth: '500px' }}>
                 <h2>Squats</h2>
                 <p>Lower your hips and bend your knees, then return to standing.</p>
                 <SquatAnimation />
+              </div>
+
+              {/* EXERCISE 2: PUSH-UPS */}
+              <div style={{ marginTop: '40px', maxWidth: '500px' }}>
+                <h2>Push-ups</h2>
+                <p>Keep your body straight and lower your chest towards the floor.</p>
+                <PushUpAnimation />
               </div>
             </section>
           ) : (
