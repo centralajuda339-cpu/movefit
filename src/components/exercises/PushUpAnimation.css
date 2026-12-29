@@ -1,1 +1,194 @@
+.pushup-stage {
+  width: 100%;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-radius: 20px;
+  padding: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
 
+.pushup-figure {
+  width: 300px;
+  height: 280px;
+  position: relative;
+}
+
+.pushup-figure svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Head */
+.pushup-head {
+  fill: #4ade80;
+  stroke: #22c55e;
+  stroke-width: 2;
+}
+
+/* Joints */
+.pushup-joint {
+  fill: #fbbf24;
+  stroke: #f59e0b;
+  stroke-width: 2;
+}
+
+.pushup-elbow {
+  fill: #f97316;
+  stroke: #ea580c;
+  stroke-width: 2.5;
+}
+
+.pushup-shoulder,
+.pushup-hip,
+.pushup-ankle {
+  fill: #fbbf24;
+  stroke: #f59e0b;
+  stroke-width: 2;
+}
+
+/* Hand */
+.pushup-hand {
+  fill: #4ade80;
+  stroke: #22c55e;
+  stroke-width: 2;
+}
+
+/* Limbs */
+.pushup-limb {
+  fill: none;
+  stroke: #e2e8f0;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pushup-torso {
+  stroke-width: 10;
+  stroke: #cbd5e1;
+}
+
+.pushup-upper-arm {
+  stroke: #94a3b8;
+  stroke-width: 9;
+}
+
+.pushup-forearm {
+  stroke: #64748b;
+  stroke-width: 8;
+}
+
+.pushup-legs {
+  stroke: #94a3b8;
+  stroke-width: 9;
+}
+
+/* Foot */
+.pushup-foot {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+/* Floor */
+.pushup-floor {
+  fill: none;
+  stroke: #475569;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* Depth indicator */
+.pushup-depth-line {
+  stroke: #ef4444;
+  stroke-width: 2;
+  opacity: 0;
+}
+
+/* Instructions */
+.pushup-instructions {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-top: 8px;
+}
+
+.instruction-phase {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+  animation: phase-highlight 3s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+.instruction-phase.top { animation-delay: 0s; }
+.instruction-phase.lowering { animation-delay: 0.45s; }
+.instruction-phase.bottom { animation-delay: 1.5s; }
+.instruction-phase.pushing { animation-delay: 1.95s; }
+
+@keyframes phase-highlight {
+  0%, 15%, 85%, 100% {
+    background: rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+    transform: scale(1);
+    box-shadow: none;
+  }
+  50% {
+    background: rgba(74, 222, 128, 0.3);
+    color: #4ade80;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+  }
+}
+
+/* Caption */
+.pushup-caption {
+  font-size: 13px;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .pushup-figure {
+    width: 260px;
+    height: 240px;
+  }
+  
+  .pushup-instructions {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  
+  .instruction-phase {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .pushup-head,
+  .pushup-joint,
+  .pushup-limb,
+  .pushup-foot,
+  .pushup-hand,
+  .pushup-depth-line,
+  .instruction-phase {
+    animation: none;
+  }
+}
