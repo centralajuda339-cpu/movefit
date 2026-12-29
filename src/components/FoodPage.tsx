@@ -14,6 +14,7 @@ const styles = `
 .fp-btn { margin-top: 12px; padding: 12px 24px; border: 0; border-radius: 12px; background: #A3F36B;
   color: #071426; font: inherit; font-weight: 700; cursor: pointer; }
 .fp li { margin-bottom: 6px; }
+.fp ul, .fp ol { margin: 0 0 16px; padding-left: 22px; }
 `;
 
 const recipes = [
