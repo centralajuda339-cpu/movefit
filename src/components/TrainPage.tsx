@@ -4,6 +4,23 @@ import SquatAnimation from './exercises/SquatAnimation';
 import PushUpAnimation from './exercises/PushUpAnimation';
 import MoreExercises from './exercises/MoreExercises';
 
+const styles = `
+.tp { margin-top: 24px; width: 100%; max-width: 500px; }
+.tp-list { display: flex; flex-direction: column; gap: 12px; }
+.tp-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%;
+  box-sizing: border-box; padding: 16px; border-radius: 16px; background: #102B43;
+  border: 1px solid rgba(255,255,255,0.08); color: #F4F7FB; text-align: left; font: inherit; }
+.tp-card small { color: #9aabbd; }
+.tp-player { align-items: center; text-align: center; margin-top: 16px; }
+.tp-time { font-size: 56px; line-height: 1.1; }
+.tp-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.tp-btn { padding: 12px 24px; border: 0; border-radius: 12px; background: #A3F36B;
+  color: #071426; font: inherit; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.tp .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tp .stat-card { display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 4px; min-width: 0; padding: 12px 6px; }
+`;
+
 // [sets, seconds of work, seconds of rest]
 const plan: Record<string, [number, number, number]> = {
   'squats': [3, 40, 45],
@@ -56,22 +73,18 @@ function Player({ exercise }: { exercise: Exercise }) {
   const labels = { ready: 'Get ready', work: 'Go!', rest: 'Rest' };
 
   return (
-    <div className="stat-card" style={{ marginTop: '16px', textAlign: 'center', alignItems: 'center' }}>
-      {stage === 'idle' && (
-        <button className="primary-button" onClick={start}>Start</button>
-      )}
+    <div className="tp-card tp-player">
+      {stage === 'idle' && <button className="tp-btn" onClick={start}>Start</button>}
 
       {running && (
         <>
-          <span className="stat-label">
-            {paused ? 'Paused' : labels[stage as keyof typeof labels]} · Set {set} of {sets}
-          </span>
-          <strong style={{ fontSize: '56px' }}>{left}</strong>
-          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
-            <button className="primary-button" onClick={() => setPaused(!paused)}>
+          <small>{paused ? 'Paused' : labels[stage as keyof typeof labels]} · Set {set} of {sets}</small>
+          <strong className="tp-time">{left}</strong>
+          <div className="tp-row">
+            <button className="tp-btn" onClick={() => setPaused(!paused)}>
               {paused ? 'Resume' : 'Pause'}
             </button>
-            <button className="primary-button" onClick={() => setStage('idle')}>Stop</button>
+            <button className="tp-btn" onClick={() => setStage('idle')}>Stop</button>
           </div>
         </>
       )}
@@ -79,8 +92,8 @@ function Player({ exercise }: { exercise: Exercise }) {
       {stage === 'done' && (
         <>
           <strong>Well done!</strong>
-          <p>{exercise.name}: {sets} sets, {sets * work} seconds of exercise.</p>
-          <button className="primary-button" onClick={start}>Repeat</button>
+          <span>{exercise.name}: {sets} sets, {sets * work} seconds of exercise.</span>
+          <button className="tp-btn" onClick={start}>Repeat</button>
         </>
       )}
     </div>
@@ -92,16 +105,12 @@ export default function TrainPage() {
 
   if (index === null) {
     return (
-      <div style={{ display: 'grid', gap: '12px', marginTop: '24px', maxWidth: '500px' }}>
+      <div className="tp tp-list" translate="no">
+        <style>{styles}</style>
         {exercises.map((ex, i) => (
-          <button
-            key={ex.id}
-            className="stat-card"
-            style={{ textAlign: 'left', color: 'inherit', cursor: 'pointer' }}
-            onClick={() => setIndex(i)}
-          >
+          <button key={ex.id} className="tp-card" onClick={() => setIndex(i)}>
             <strong>{ex.name}</strong>
-            <span className="stat-label">{ex.category} · {ex.difficulty}</span>
+            <small>{ex.category} · {ex.difficulty}</small>
           </button>
         ))}
       </div>
@@ -111,13 +120,14 @@ export default function TrainPage() {
   const exercise = exercises[index];
 
   return (
-    <div style={{ marginTop: '24px', maxWidth: '500px' }}>
-      <button className="primary-button" onClick={() => setIndex(null)}>All exercises</button>
+    <div className="tp" translate="no">
+      <style>{styles}</style>
+      <button className="tp-btn" onClick={() => setIndex(null)}>All exercises</button>
 
       <Player key={exercise.id} exercise={exercise} />
 
       {exercise.id === 'squats' && (<><h2>Squats</h2><SquatAnimation /><p><strong>3 × 12 reps · 40 sec per set · 45 sec rest</strong></p></>)}
-{exercise.id === 'push-ups' && (<><h2>Push-ups</h2><PushUpAnimation /><p><strong>3 × 10 reps · 35 sec per set · 60 sec rest</strong></p></>)}
+      {exercise.id === 'push-ups' && (<><h2>Push-ups</h2><PushUpAnimation /><p><strong>3 × 10 reps · 35 sec per set · 60 sec rest</strong></p></>)}
       <MoreExercises only={exercise.name} />
 
       <h3>How to do it</h3>
@@ -125,13 +135,9 @@ export default function TrainPage() {
       <h3>Common mistakes</h3>
       <ul>{exercise.commonMistakes.map((s) => <li key={s}>{s}</li>)}</ul>
 
-      <div style={{ display: 'flex', gap: '12px', marginTop: '20px' }}>
-        {index > 0 && (
-          <button className="primary-button" onClick={() => setIndex(index - 1)}>Previous</button>
-        )}
-        {index < exercises.length - 1 && (
-          <button className="primary-button" onClick={() => setIndex(index + 1)}>Next</button>
-        )}
+      <div className="tp-row" style={{ marginTop: '20px' }}>
+        {index > 0 && <button className="tp-btn" onClick={() => setIndex(index - 1)}>Previous</button>}
+        {index < exercises.length - 1 && <button className="tp-btn" onClick={() => setIndex(index + 1)}>Next</button>}
       </div>
     </div>
   );
