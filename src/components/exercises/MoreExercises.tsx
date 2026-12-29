@@ -109,13 +109,13 @@ const exercises = [
   { name: 'Plank', text: 'Rest on your forearms and keep your body straight.', pose: plank, speed: 3000, view: 'SIDE', sets: '3 holds', time: '30 sec', rest: '30 sec' },
   { name: 'Lunges', text: 'Lower your back knee towards the floor. Switch legs.', pose: lunges, speed: 3200, view: 'SIDE', sets: '3 × 10 each', time: '60 sec', rest: '45 sec' },
   { name: 'Mountain Climbers', text: 'From a high plank, drive one knee forward at a time.', pose: mountainClimbers, speed: 1400, view: 'SIDE', sets: '3 × 20', time: '30 sec', rest: '45 sec' },
-  { name: 'Glute Bridge', text: 'Push through your heels and lift your hips.', pose: gluteBridge, speed: 3000, view: 'SIDE', sets: '3 × 15', time: '45 sec', rest: '30 sec' },
+  { name: 'Glute Bridge', text: 'Push through your heels and lift your hips.', pose: gluteBridge, speed: 3000, view: 'SIDE', sets: '3 × 12', time: '45 sec', rest: '30 sec' },
   { name: 'High Knees', text: 'Run on the spot, lifting your knees to hip height.', pose: highKnees, speed: 1000, view: 'SIDE', sets: '3 rounds', time: '30 sec', rest: '30 sec' },
 ];
 
 const d = (pts: P[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join(' ');
 
-export default function MoreExercises() {
+export default function MoreExercises({ only }: { only?: string }) {
   const [now, setNow] = useState(0);
 
   useEffect(() => {
@@ -130,7 +130,7 @@ export default function MoreExercises() {
 
   return (
     <>
-      {exercises.map((ex) => {
+      {exercises.filter((ex) => !only || ex.name === only).map((ex) => {
         const { near, far = [], head } = ex.pose((now % ex.speed) / ex.speed);
         return (
           <div key={ex.name} style={{ marginTop: '40px', maxWidth: '500px' }}>
