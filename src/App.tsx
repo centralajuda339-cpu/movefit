@@ -13,10 +13,7 @@ import {
   X
 } from 'lucide-react';
 
-// Importações das animações
-import SquatAnimation from './components/exercises/SquatAnimation';
-import PushUpAnimation from './components/exercises/PushUpAnimation';
-import MoreExercises from './components/exercises/MoreExercises';
+import TrainPage from './components/TrainPage';
 
 const navigation = [
   { name: 'Home', icon: Home },
@@ -25,26 +22,6 @@ const navigation = [
   { name: 'Products', icon: ShoppingBag },
   { name: 'Profile', icon: User }
 ];
-
-// Séries, repetições, tempo e descanso
-function ExerciseInfo({ sets, time, rest }: { sets: string; time: string; rest: string }) {
-  return (
-    <div className="stats-grid" style={{ marginTop: '16px' }}>
-      <div className="stat-card">
-        <span className="stat-label">Sets × Reps</span>
-        <strong>{sets}</strong>
-      </div>
-      <div className="stat-card">
-        <span className="stat-label">Time per set</span>
-        <strong>{time}</strong>
-      </div>
-      <div className="stat-card">
-        <span className="stat-label">Rest</span>
-        <strong>{rest}</strong>
-      </div>
-    </div>
-  );
-}
 
 export default function App() {
   const [activePage, setActivePage] = useState('Home');
@@ -177,26 +154,8 @@ export default function App() {
             <section className="placeholder-page">
               <span className="eyebrow">YOUR WORKOUT SPACE</span>
               <h1>Let's <span className="lime">train.</span></h1>
-              <p>Learn each movement and train at your own pace.</p>
-
-              {/* EXERCISE 1: SQUATS */}
-              <div style={{ marginTop: '28px', maxWidth: '500px' }}>
-                <h2>Squats</h2>
-                <p>Lower your hips and bend your knees, then return to standing.</p>
-                <SquatAnimation />
-                <ExerciseInfo sets="3 × 12" time="40 sec" rest="45 sec" />
-              </div>
-
-              {/* EXERCISE 2: PUSH-UPS */}
-              <div style={{ marginTop: '40px', maxWidth: '500px' }}>
-                <h2>Push-ups</h2>
-                <p>Keep your body straight and lower your chest towards the floor.</p>
-                <PushUpAnimation />
-                <ExerciseInfo sets="3 × 10" time="35 sec" rest="60 sec" />
-              </div>
-
-              {/* EXERCISES 3 TO 8 */}
-              <MoreExercises />
+              <p>Choose an exercise and train at your own pace.</p>
+              <TrainPage />
             </section>
           ) : (
             <section className="placeholder-page">
