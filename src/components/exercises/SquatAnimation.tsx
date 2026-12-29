@@ -252,15 +252,15 @@ export default function SquatAnimation() {
         </svg>
       </div>
 
-      <div className="squat-instructions">
-        <div className="instruction-phase standing">EM PÉ</div>
-        <div className="instruction-phase descending">DESCENDO</div>
-        <div className="instruction-phase bottom">AGACHADO</div>
-        <div className="instruction-phase ascending">SUBINDO</div>
+            <div className="squat-instructions">
+        <div className="instruction-phase standing">STANDING</div>
+        <div className="instruction-phase descending">DESCENDING</div>
+        <div className="instruction-phase bottom">BOTTOM POSITION</div>
+        <div className="instruction-phase ascending">ASCENDING</div>
       </div>
 
       <div className="squat-caption">
-        AGACHAMENTO CORRETO · VISTA LATERAL
+        CORRECT SQUAT · SIDE VIEW
       </div>
     </div>
   );
