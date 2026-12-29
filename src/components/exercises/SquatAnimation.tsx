@@ -9,25 +9,42 @@ export default function SquatAnimation() {
           role="img"
           aria-label="Side view squat demonstration"
         >
+          {/* Floor */}
           <path d="M35 238 H265" className="squat-floor" />
 
           <g className="squat-person">
-            {/* Back leg */}
+            {/* Back leg - thigh and shin */}
             <path
-              d="M145 145 L118 185 L118 230 L99 230"
-              className="squat-limb"
+              d="M145 145 L125 190 L118 230"
+              className="squat-limb squat-leg-back"
+            />
+            {/* Back foot */}
+            <path
+              d="M118 230 L99 230"
+              className="squat-foot"
             />
 
-            {/* Front leg */}
+            {/* Front leg - thigh and shin */}
             <path
-              d="M145 145 L174 185 L174 230 L194 230"
-              className="squat-limb"
+              d="M145 145 L165 190 L174 230"
+              className="squat-limb squat-leg-front"
+            />
+            {/* Front foot */}
+            <path
+              d="M174 230 L194 230"
+              className="squat-foot"
             />
 
-            {/* Connected torso and neck */}
+            {/* Torso */}
             <path
-              d="M145 145 L137 91 L139 75"
-              className="squat-limb"
+              d="M145 145 L137 91"
+              className="squat-limb squat-torso"
+            />
+
+            {/* Neck */}
+            <path
+              d="M137 91 L139 75"
+              className="squat-limb squat-neck"
             />
 
             {/* Head */}
@@ -36,11 +53,11 @@ export default function SquatAnimation() {
             {/* Arms */}
             <path
               d="M139 91 L111 120 L105 143"
-              className="squat-limb"
+              className="squat-limb squat-arm-left"
             />
             <path
               d="M139 91 L165 119 L172 141"
-              className="squat-limb"
+              className="squat-limb squat-arm-right"
             />
           </g>
         </svg>
