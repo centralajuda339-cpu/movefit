@@ -35,6 +35,15 @@ const plan: Record<string, [number, number, number]> = {
 
 type Stage = 'idle' | 'ready' | 'work' | 'rest' | 'done';
 
+function logWorkout(name: string, seconds: number) {
+  try {
+    const list = JSON.parse(localStorage.getItem('movefit-workouts') || '[]');
+    list.unshift({ date: new Date().toLocaleDateString('en-CA'), name, seconds });
+    localStorage.setItem('movefit-workouts', JSON.stringify(list));
+  } catch {
+    // storage not available
+  }
+}
 function Player({ exercise }: { exercise: Exercise }) {
   const [sets, work, rest] = plan[exercise.id];
   const [stage, setStage] = useState<Stage>('idle');
@@ -55,7 +64,7 @@ function Player({ exercise }: { exercise: Exercise }) {
       else if (stage === 'ready') go('work', work);
       else if (stage === 'work') {
         if (set < sets) go('rest', rest);
-        else setStage('done');
+        else { logWorkout(exercise.name, sets * work); setStage('done'); }
       } else {
         setSet(set + 1);
         go('ready', 3);
