@@ -8,6 +8,9 @@ const styles = `
 .mc-chip span { display: block; font-size: 26px; }
 .mc-chip.on { border-color: #A3F36B; background: #1b3d2f; }
 .mc-btn:disabled { opacity: 0.4; cursor: default; }
+.mc-entry { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.mc-del { background: none; border: 0; color: #9aabbd; font-size: 18px; cursor: pointer; }
 `;
 
 // [icon, name, reference portion, kcal, protein, carbs, fat]
@@ -32,10 +35,23 @@ const foods: [string, string, string, number, number, number, number][] = [
   ['🥫', 'Chakalaka', '100 g', 80, 2, 10, 4],
 ];
 
+type Meal = { id: number; date: string; items: string[]; kcal: number; protein: number; carbs: number; fat: number };
+
+const KEY = 'movefit-meals';
+
+const loadMeals = (): Meal[] => {
+  try {
+    return JSON.parse(localStorage.getItem(KEY) || '[]');
+  } catch {
+    return [];
+  }
+};
+
 export default function MealCalculator() {
   const [photo, setPhoto] = useState('');
   const [selected, setSelected] = useState<string[]>([]);
   const [show, setShow] = useState(false);
+  const [meals, setMeals] = useState<Meal[]>(loadMeals);
 
   const toggle = (name: string) => {
     setShow(false);
@@ -45,60 +61,108 @@ export default function MealCalculator() {
   const chosen = foods.filter((f) => selected.includes(f[1]));
   const total = (i: 3 | 4 | 5 | 6) => chosen.reduce((sum, f) => sum + f[i], 0);
 
+  const store = (list: Meal[]) => {
+    setMeals(list);
+    try {
+      localStorage.setItem(KEY, JSON.stringify(list));
+    } catch {
+      // storage not available on this browser
+    }
+  };
+
+  const save = () => {
+    store([
+      { id: Date.now(), date: new Date().toDateString(), items: selected,
+        kcal: total(3), protein: total(4), carbs: total(5), fat: total(6) },
+      ...meals,
+    ]);
+    setSelected([]);
+    setPhoto('');
+    setShow(false);
+  };
+
+  const today = meals.filter((m) => m.date === new Date().toDateString());
+
   return (
-    <article className="fp-card">
-      <style>{styles}</style>
-      {photo && <img src={photo} alt="Your meal" />}
-      <div className="fp-body">
-        <h2>Meal calculator</h2>
-        <label className="fp-btn mc-photo">
-          📷 {photo ? 'Change photo' : 'Add meal photo'}
-          <input
-            type="file"
-            accept="image/*"
-            hidden
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-              if (file) setPhoto(URL.createObjectURL(file));
-            }}
-          />
-        </label>
+    <>
+      <article className="fp-card">
+        <style>{styles}</style>
+        {photo && <img src={photo} alt="Your meal" />}
+        <div className="fp-body">
+          <h2>Meal calculator</h2>
+          <label className="fp-btn mc-photo">
+            📷 {photo ? 'Change photo' : 'Add meal photo'}
+            <input
+              type="file"
+              accept="image/*"
+              hidden
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) setPhoto(URL.createObjectURL(file));
+              }}
+            />
+          </label>
 
-        <p className="fp-note">The photo is only a visual record. Tap what is on your plate.</p>
+          <p className="fp-note">The photo is only a visual record. Tap what is on your plate.</p>
 
-        <div className="mc-grid">
-          {foods.map(([icon, name, portion]) => (
-            <button
-              key={name}
-              className={`mc-chip ${selected.includes(name) ? 'on' : ''}`}
-              aria-pressed={selected.includes(name)}
-              onClick={() => toggle(name)}
-            >
-              <span>{icon}</span>
-              {name}
-              <br />
-              <small>{portion}</small>
-            </button>
-          ))}
+          <div className="mc-grid">
+            {foods.map(([icon, name, portion]) => (
+              <button
+                key={name}
+                className={`mc-chip ${selected.includes(name) ? 'on' : ''}`}
+                aria-pressed={selected.includes(name)}
+                onClick={() => toggle(name)}
+              >
+                <span>{icon}</span>
+                {name}
+                <br />
+                <small>{portion}</small>
+              </button>
+            ))}
+          </div>
+
+          <button className="fp-btn mc-btn" disabled={chosen.length === 0} onClick={() => setShow(true)}>
+            CALCULATE MY CALORIES
+          </button>
+
+          {show && chosen.length > 0 && (
+            <>
+              <h3>Estimated total</h3>
+              <div className="fp-macros">
+                <div><strong>{total(3)}</strong><small>kcal</small></div>
+                <div><strong>{total(4)} g</strong><small>Protein</small></div>
+                <div><strong>{total(5)} g</strong><small>Carbs</small></div>
+                <div><strong>{total(6)} g</strong><small>Fat</small></div>
+              </div>
+              <p className="fp-note">Based on average reference portions. Your actual meal may differ.</p>
+              <button className="fp-btn" onClick={save}>Save to diary</button>
+            </>
+          )}
         </div>
+      </article>
 
-        <button className="fp-btn mc-btn" disabled={chosen.length === 0} onClick={() => setShow(true)}>
-          CALCULATE MY CALORIES
-        </button>
-
-        {show && chosen.length > 0 && (
-          <>
-            <h3>Estimated total</h3>
-            <div className="fp-macros">
-              <div><strong>{total(3)}</strong><small>kcal</small></div>
-              <div><strong>{total(4)} g</strong><small>Protein</small></div>
-              <div><strong>{total(5)} g</strong><small>Carbs</small></div>
-              <div><strong>{total(6)} g</strong><small>Fat</small></div>
-            </div>
-            <p className="fp-note">Based on average reference portions. Your actual meal may differ.</p>
-          </>
-        )}
-      </div>
-    </article>
+      <article className="fp-card">
+        <div className="fp-body">
+          <h2>Food diary · Today</h2>
+          {today.length === 0 ? (
+            <p className="fp-note">No meals saved today.</p>
+          ) : (
+            <>
+              <p><strong>{today.reduce((sum, m) => sum + m.kcal, 0)} kcal today</strong></p>
+              {today.map((m) => (
+                <div key={m.id} className="mc-entry">
+                  <div>
+                    {m.items.join(', ')}
+                    <div className="fp-note">{m.kcal} kcal · P {m.protein} g · C {m.carbs} g · F {m.fat} g</div>
+                  </div>
+                  <button className="mc-del" aria-label="Delete meal"
+                    onClick={() => store(meals.filter((x) => x.id !== m.id))}>✕</button>
+                </div>
+              ))}
+            </>
+          )}
+        </div>
+      </article>
+    </>
   );
 }
