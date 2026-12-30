@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Home,
   Dumbbell,
@@ -28,6 +29,10 @@ const navigation = [
 export default function App() {
   const [activePage, setActivePage] = useState('Home');
   const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+  window.scrollTo(0, 0);
+  document.querySelectorAll('.main-content, .page-content').forEach((el) => el.scrollTo(0, 0));
+}, [activePage]);
 
   return (
     <div className="app-shell">
