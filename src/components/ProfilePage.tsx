@@ -96,7 +96,11 @@ export default function ProfilePage() {
 
       <div className="pf-card">
         <h2>History</h2>
-        <p>Meals saved: {meals.length}</p>
+       <p>Meals saved: {meals.length}</p>
+<p>Workouts completed: {read('movefit-workouts', []).length}</p>
+{read('movefit-workouts', []).slice(0, 7).map((w: any, i: number) => (
+  <p key={i}>{w.date}: {w.name}</p>
+))}
         {waterDays.length === 0 ? (
           <p>No water recorded yet.</p>
         ) : (
