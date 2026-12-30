@@ -26,6 +26,18 @@ const navigation = [
   { name: 'Profile', icon: User }
 ];
 
+function workoutMinutes() {
+  try {
+    const list = JSON.parse(localStorage.getItem('movefit-workouts') || '[]');
+    const today = new Date().toLocaleDateString('en-CA');
+    const seconds = list
+      .filter((w: { date: string }) => w.date === today)
+      .reduce((sum: number, w: { seconds: number }) => sum + w.seconds, 0);
+    return Math.round(seconds / 60);
+  } catch {
+    return 0;
+  }
+}
 export default function App() {
   const [activePage, setActivePage] = useState('Home');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -123,7 +135,7 @@ export default function App() {
                 <div className="stat-card">
                   <div className="stat-icon blue-bg"><Clock size={21} /></div>
                   <span className="stat-label">Workout time</span>
-                  <strong>0 min</strong>
+                  <strong>{workoutMinutes()} min</strong>
                   <small>Your journey starts here</small>
                 </div>
               </section>
