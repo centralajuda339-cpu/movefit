@@ -15,6 +15,7 @@ import {
 import TrainPage from './components/TrainPage';
 import FoodPage from './components/FoodPage';
 import WaterTracker from './components/WaterTracker';
+import ProductsPage from './components/ProductsPage';
 
 const navigation = [
   { name: 'Home', icon: Home },
@@ -153,6 +154,13 @@ export default function App() {
               <p>Two free recipes to get you started.</p>
               <FoodPage />
             </section>
+      ) : activePage === 'Products' ? (
+  <section className="placeholder-page">
+    <span className="eyebrow">MOVEFIT SHOP</span>
+    <h1>Our <span className="lime">guides.</span></h1>
+    <p>Digital recipe guides for everyday eating.</p>
+    <ProductsPage />
+  </section>
           ) : activePage === 'Train' ? (
             <section className="placeholder-page">
               <span className="eyebrow">YOUR WORKOUT SPACE</span>
