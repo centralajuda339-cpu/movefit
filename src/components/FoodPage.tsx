@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import MealCalculator from './MealCalculator';
 
 const styles = `
 .fp { margin-top: 24px; width: 100%; max-width: 500px; display: flex; flex-direction: column; gap: 20px; }
@@ -61,6 +62,7 @@ export default function FoodPage() {
   return (
     <div className="fp" translate="no">
       <style>{styles}</style>
+      <MealCalculator />
       {recipes.map((r) => (
         <article key={r.name} className="fp-card">
           <img src={r.image} alt={r.name} />
