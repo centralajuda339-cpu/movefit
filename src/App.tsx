@@ -7,7 +7,6 @@ import {
   User,
   Flame,
   Clock,
-  Droplets,
   ChevronRight,
   Menu,
   X
@@ -15,6 +14,7 @@ import {
 
 import TrainPage from './components/TrainPage';
 import FoodPage from './components/FoodPage';
+import WaterTracker from './components/WaterTracker';
 
 const navigation = [
   { name: 'Home', icon: Home },
@@ -120,14 +120,9 @@ export default function App() {
                   <strong>0 min</strong>
                   <small>Your journey starts here</small>
                 </div>
-
-                <div className="stat-card">
-                  <div className="stat-icon water-bg"><Droplets size={21} /></div>
-                  <span className="stat-label">Water</span>
-                  <strong>0 glasses</strong>
-                  <small>Stay hydrated</small>
-                </div>
               </section>
+
+              <WaterTracker />
 
               <section className="workout-card">
                 <div className="workout-copy">
@@ -151,13 +146,13 @@ export default function App() {
                 Progress is built one day at a time.
               </section>
             </>
-      ) : activePage === 'Food' ? (
-  <section className="placeholder-page">
-    <span className="eyebrow">EAT WELL</span>
-    <h1>Healthy <span className="lime">food.</span></h1>
-    <p>Two free recipes to get you started.</p>
-    <FoodPage />
-  </section>
+          ) : activePage === 'Food' ? (
+            <section className="placeholder-page">
+              <span className="eyebrow">EAT WELL</span>
+              <h1>Healthy <span className="lime">food.</span></h1>
+              <p>Two free recipes to get you started.</p>
+              <FoodPage />
+            </section>
           ) : activePage === 'Train' ? (
             <section className="placeholder-page">
               <span className="eyebrow">YOUR WORKOUT SPACE</span>
