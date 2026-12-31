@@ -17,6 +17,7 @@ import FoodPage from './components/FoodPage';
 import WaterTracker from './components/WaterTracker';
 import ProductsPage from './components/ProductsPage';
 import ProfilePage from './components/ProfilePage';
+import PromoPopup from './components/PromoPopup';
 
 const navigation = [
   { name: 'Home', icon: Home },
@@ -93,6 +94,10 @@ export default function App() {
         <div className="overlay" onClick={() => setMenuOpen(false)} />
       )}
 
+      <PromoPopup
+  blocked={activePage === 'Train' || activePage === 'Products'}
+  onView={() => setActivePage('Products')}
+/>
       <main className="main-content">
         <header className="topbar">
           <button className="menu-toggle" onClick={() => setMenuOpen(true)}>
