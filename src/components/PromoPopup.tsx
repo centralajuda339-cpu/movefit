@@ -5,7 +5,7 @@ const styles = `
   padding: 16px; background: rgba(0,0,0,0.75); }
 .pop { position: relative; width: 100%; max-width: 360px; max-height: 90vh; overflow-y: auto; padding: 18px;
   border-radius: 20px; background: #102B43; border: 2px solid #A3F36B; color: #F4F7FB; text-align: center; }
-.pop img { width: 100%; max-height: 38vh; object-fit: contain; border-radius: 12px; margin: 10px 0; }
+.pop img { width: 100%; max-height: 36vh; object-fit: contain; border-radius: 12px; margin: 10px 0; }
 .pop-x { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border: 0; border-radius: 50%;
   background: #071426; color: #fff; font-size: 20px; cursor: pointer; }
 .pop-tag { display: inline-block; margin-top: 30px; padding: 6px 14px; border-radius: 20px; background: #e11d48;
@@ -13,16 +13,17 @@ const styles = `
 .pop h2 { margin: 10px 0 0; font-size: 22px; }
 .pop-btn { display: block; margin: 12px 0 8px; padding: 14px; border-radius: 12px; background: #A3F36B;
   color: #071426; text-decoration: none; font-weight: 800; }
-.pop-link { border: 0; background: none; color: #9aabbd; text-decoration: underline; font: inherit; cursor: pointer; }
+.pop-link { display: block; margin: 10px auto 0; padding: 4px; border: 0; background: none; color: #9aabbd;
+  text-decoration: underline; font: inherit; font-size: 13px; cursor: pointer; }
 `;
 
-const KEY = 'movefit-promo-seen';
+const KEY = 'movefit-has-bundle';
 
 export default function PromoPopup({ blocked, onView }: { blocked: boolean; onView: () => void }) {
   const [ready, setReady] = useState(false);
   const [closed, setClosed] = useState(() => {
     try {
-      return sessionStorage.getItem(KEY) === 'yes';
+      return localStorage.getItem(KEY) === 'yes';
     } catch {
       return false;
     }
@@ -33,10 +34,12 @@ export default function PromoPopup({ blocked, onView }: { blocked: boolean; onVi
     return () => window.clearTimeout(id);
   }, []);
 
-  const close = () => {
-    setClosed(true);
+  const close = () => setClosed(true);
+
+  const alreadyBought = () => {
+    close();
     try {
-      sessionStorage.setItem(KEY, 'yes');
+      localStorage.setItem(KEY, 'yes');
     } catch {
       // storage not available
     }
@@ -59,6 +62,7 @@ export default function PromoPopup({ blocked, onView }: { blocked: boolean; onVi
           Yes, I want all 4
         </a>
         <button className="pop-link" onClick={() => { close(); onView(); }}>See each guide</button>
+        <button className="pop-link" onClick={alreadyBought}>I already have the bundle</button>
       </div>
     </div>
   );
