@@ -3,6 +3,7 @@ import { exercises } from '../data/exercises';
 
 const styles = `
 .hm { display: flex; flex-direction: column; gap: 20px; }
+.hm h1 { text-transform: capitalize; }
 .hm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .hm-card { padding: 16px; border-radius: 16px; background: #102B43; color: #F4F7FB;
   border: 1px solid rgba(255,255,255,0.08); }
