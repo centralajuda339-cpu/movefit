@@ -51,6 +51,35 @@ function Player({ exercise }: { exercise: Exercise }) {
   const [left, setLeft] = useState(0);
   const [paused, setPaused] = useState(false);
   const running = stage === 'ready' || stage === 'work' || stage === 'rest';
+  // Keep the screen on while the timer is running
+useEffect(() => {
+  if (!running || paused) return;
+  let lock: any = null;
+  let cancelled = false;
+
+  const request = async () => {
+    try {
+      const result = await (navigator as any).wakeLock?.request('screen');
+      if (cancelled) result?.release();
+      else lock = result;
+    } catch {
+      // not supported or blocked (for example, battery saver)
+    }
+  };
+
+  const onVisible = () => {
+    if (document.visibilityState === 'visible') request();
+  };
+
+  request();
+  document.addEventListener('visibilitychange', onVisible);
+
+  return () => {
+    cancelled = true;
+    document.removeEventListener('visibilitychange', onVisible);
+    lock?.release();
+  };
+}, [running, paused]);
 
   const go = (next: Stage, seconds: number) => {
     setStage(next);
